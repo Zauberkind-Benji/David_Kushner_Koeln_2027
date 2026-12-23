@@ -384,7 +384,7 @@
         <!-- Button: Route in Google Maps öffnen -->
         <a
           id="maps-link"
-          href="https://www.google.com/maps/search/?api=1&query=50.9375,6.9603"
+          href="https://www.google.com/maps/search/?api=1&query=Palladium+Schanzenstraße+40+51063+Köln"
           target="_blank"
           rel="noopener noreferrer"
           class="w-full inline-flex items-center justify-center gap-2.5 bg-gold/15 hover:bg-gold/25 active:scale-[0.99] border border-gold/50 text-parchment font-sans text-sm font-medium py-3.5 px-5 rounded-xl transition-all duration-200"
@@ -485,15 +485,19 @@
         }
 
         // Karte initialisieren
-        const map = L.map('concert-map', {
-          center: [CONCERT_LAT, CONCERT_LNG],
-          zoom: 12,
-          scrollWheelZoom: false,
-        });
+        const map = L.map('map').setView([50.9675, 7.0156], 16);
+        
+        L.marker([50.9675, 7.0156]).addTo(map)
+          .bindPopup('<b>David Kushner – Palladium Köln</b><br>Schanzenstraße 40, 51063 Köln<br>20.07.2027')
+          .openPopup();
 
         // Dunkler Kartenstil (CartoDB Dark Matter)
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-          attribution: '&copy; OpenStreetMap',
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 19
+        }).addTo(map);
+
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png', {
           maxZoom: 19
         }).addTo(map);
 
