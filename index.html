@@ -5,15 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>David Kushner • Live in Köln 2027</title>
 
-  <!-- Google Fonts: Cormorant Garamond (Überschriften), Special Elite (Schreibmaschine), Inter (Fließtext) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Special+Elite&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Leaflet.js CSS für die interaktive Karte -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
   <script>
@@ -60,7 +57,6 @@
       min-height: 100vh;
     }
 
-    /* Sanfter Kerzenschein-Hintergrund */
     .candlelight-bg {
       position: fixed;
       inset: 0;
@@ -72,7 +68,6 @@
         radial-gradient(circle at 50% 92%, rgba(199, 166, 117, 0.08) 0%, transparent 45%);
     }
 
-    /* Dezenter Papier-/Korn-Effekt über der gesamten Seite */
     .grain-overlay {
       position: fixed;
       inset: 0;
@@ -82,7 +77,6 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
 
-    /* Collage-Papierstreifen */
     .paper-strip {
       background-color: #e9e1d2;
       color: #1a1815;
@@ -90,7 +84,6 @@
       transform: rotate(-1.2deg);
     }
 
-    /* Washi-Tape (Klebestreifen) für den Polaroid-Rahmen */
     .washi-tape {
       position: absolute;
       top: -14px;
@@ -106,7 +99,6 @@
       z-index: 10;
     }
 
-    /* Polaroid-Rahmen */
     .polaroid-frame {
       background: linear-gradient(145deg, #ede5d6 0%, #dcd2bf 100%);
       padding: 12px 12px 38px 12px;
@@ -118,7 +110,6 @@
       transform: rotate(0deg) scale(1.01);
     }
 
-    /* Ticket-Stub Perforation */
     .ticket-divider {
       border-top: 1px dashed rgba(199, 166, 117, 0.35);
       position: relative;
@@ -140,7 +131,6 @@
       right: -26px;
     }
 
-    /* Weiche Fade-In-Animation beim Scrollen */
     .reveal {
       opacity: 0;
       transform: translateY(22px);
@@ -151,7 +141,6 @@
       transform: translateY(0);
     }
 
-    /* Leaflet Karten-Anpassungen */
     #concert-map {
       height: 290px;
       width: 100%;
@@ -173,7 +162,20 @@
       color: #c7a675 !important;
     }
 
-    /* Leuchtender Karten-Marker */
+    .koeln-label {
+      background-color: rgba(20, 28, 23, 0.88) !important;
+      color: #e9e1d2 !important;
+      border: 1px solid rgba(199, 166, 117, 0.6) !important;
+      border-radius: 6px !important;
+      padding: 2px 8px !important;
+      font-family: 'Special Elite', monospace;
+      font-size: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
+    }
+    .koeln-label::before {
+      border-right-color: rgba(199, 166, 117, 0.6) !important;
+    }
+
     .custom-glow-pin {
       width: 18px;
       height: 18px;
@@ -198,20 +200,15 @@
 </head>
 <body class="antialiased selection:bg-gold/30 selection:text-parchment">
 
-  <!-- Atmosphärischer Hintergrund -->
   <div class="candlelight-bg"></div>
   <div class="grain-overlay"></div>
 
-  <!-- Hauptcontainer (mobil-optimiert, max. 560px breit) -->
   <main class="relative z-10 mx-auto max-w-[560px] px-5 py-10 sm:py-14 space-y-12">
 
-    <!-- ========================================== -->
-    <!-- 1. HEADER / HERO                           -->
-    <!-- ========================================== -->
     <header class="text-center space-y-4 reveal visible">
       <div class="inline-block border border-gold/40 bg-forestLight/80 px-4 py-1.5 rounded-full">
         <span class="font-typewriter text-[11px] tracking-[0.22em] text-gold uppercase">
-          Ein Geschenk für dich
+          Für Ylva von Benjamin :)
         </span>
       </div>
 
@@ -223,7 +220,6 @@
         Live in Köln &bull; 20. Juli 2027
       </p>
 
-      <!-- Zitat-Streifen im Collage-Look -->
       <div class="pt-3 flex justify-center">
         <span class="paper-strip font-typewriter text-sm sm:text-base px-4 py-1.5 rounded-sm inline-block">
           &bdquo;running from the daylight&ldquo;
@@ -231,20 +227,11 @@
       </div>
     </header>
 
-    <!-- ========================================== -->
-    <!-- 2. COLLAGE-BILDBEREICH (POLAROID-RAHMEN)   -->
-    <!-- ========================================== -->
     <section class="reveal pt-2">
       <div class="relative mx-auto max-w-[400px]">
-        <!-- Dekorativer Klebestreifen -->
         <div class="washi-tape"></div>
 
-        <!-- Polaroid-Rahmen -->
         <div class="polaroid-frame rounded-sm">
-          <!--
-            WICHTIG: Lade dein Bild als "collage.png" in denselben GitHub-Ordner
-            wie diese index.html hoch. Es wird dann automatisch hier angezeigt.
-          -->
           <img
             id="collage-img"
             src="collage.png"
@@ -253,7 +240,6 @@
             onerror="handleCollageFallback()"
           />
 
-          <!-- Ästhetischer Platzhalter, falls collage.png noch nicht hochgeladen wurde -->
           <div
             id="collage-fallback"
             class="hidden w-full aspect-[3/4] rounded-[2px] bg-gradient-to-b from-[#17211b] via-[#111814] to-[#0b100d] border border-gold/30 flex flex-col items-center justify-center p-6 text-center space-y-4"
@@ -271,7 +257,6 @@
             </p>
           </div>
 
-          <!-- Kleine Polaroid-Unterschrift -->
           <div class="mt-3 flex items-center justify-between px-1 text-[#3a332a]">
             <span class="font-typewriter text-xs tracking-wide">Köln, 20.07.2027</span>
             <span class="font-serif italic text-sm">Daylight</span>
@@ -280,9 +265,6 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 3. LIVE-COUNTDOWN                          -->
-    <!-- ========================================== -->
     <section class="reveal space-y-4">
       <div class="text-center">
         <span class="font-typewriter text-xs tracking-[0.2em] text-gold uppercase">
@@ -310,38 +292,30 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 4. PERSÖNLICHE NACHRICHT                   -->
-    <!-- ========================================== -->
     <section class="reveal">
       <div class="relative bg-[#171f1a]/95 border border-gold/25 rounded-2xl p-6 sm:p-8 shadow-2xl">
-        <!-- Dekoratives Anführungszeichen -->
         <div class="font-serif text-6xl text-rust/60 leading-none select-none -mt-3 -ml-1">&ldquo;</div>
 
-        <!-- HIER DEINE PERSÖNLICHE NACHRICHT ANPASSEN -->
         <div class="space-y-4 -mt-3 text-parchment/95 leading-relaxed">
           <p class="font-serif italic text-xl sm:text-2xl text-gold">
-            Alles Gute!
+            Vom Happiness-Festival: Interrailreise mit Tourstopp in Köln!
           </p>
           <p class="font-sans text-sm sm:text-base font-light leading-7 text-parchment/90">
-            Ich wollte dir nicht einfach nur etwas Kleines schenken, sondern einen Abend, den wir so schnell nicht vergessen. Pack deine Stimme ein &ndash; wir fahren nach Köln zu David Kushner! Ich freue mich riesig darauf.
+            Nach Konzerten mit Freunden ein ganz besonderes nur für uns zwei &ndash; wir fahren nach Köln zu David Kushner! Ich freue mich riesig darauf.
           </p>
         </div>
 
         <div class="mt-6 pt-4 border-t border-gold/15 flex items-center justify-between text-xs font-typewriter text-parchmentMuted">
-          <span>Mit ganz viel Vorfreude</span>
+          <span>Mit ganz viel Vorfreude, dein Bubsibärli</span>
           <span class="text-rust">&hearts;</span>
         </div>
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 5. SPOTIFY-PLAYER-SEKTION                  -->
-    <!-- ========================================== -->
     <section class="reveal space-y-4">
       <div class="flex items-center justify-between">
-        <h2 class="font-serif text-2xl sm:text-3xl text-parchment">Zum Einstimmen</h2>
-        <span class="font-typewriter text-[11px] text-gold/80 tracking-wider uppercase">Soundtrack</span>
+        <h2 class="font-serif text-2xl sm:text-3xl text-parchment">Kenn ich den überhaupt?</h2>
+        <span class="font-typewriter text-[11px] text-gold/80 tracking-wider uppercase">Hörprobe</span>
       </div>
 
       <div class="rounded-2xl overflow-hidden border border-gold/25 bg-forestLight/80 p-1.5 shadow-xl">
@@ -359,16 +333,12 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 6. KONZERT-INFOS & INTERAKTIVE KARTE       -->
-    <!-- ========================================== -->
     <section class="reveal space-y-5">
       <div class="flex items-center justify-between">
         <h2 class="font-serif text-2xl sm:text-3xl text-parchment">Konzert &amp; Ort</h2>
         <span class="font-typewriter text-[11px] text-gold/80 tracking-wider uppercase">Ticket-Details</span>
       </div>
 
-      <!-- Ticket-Stub Karte -->
       <div class="bg-forestLight/95 border border-gold/30 rounded-2xl p-5 sm:p-6 shadow-2xl overflow-hidden space-y-5">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
           <div>
@@ -385,13 +355,10 @@
           </div>
         </div>
 
-        <!-- Ticket-Trennlinie -->
         <div class="ticket-divider pt-5">
-          <!-- Interaktive Leaflet-Karte -->
           <div id="concert-map" class="border border-gold/25"></div>
         </div>
 
-        <!-- Button: Route in Google Maps öffnen -->
         <a
           id="maps-link"
           href="https://www.google.com/maps/search/?api=1&query=Palladium+Schanzenstra%C3%9Fe+40+51063+K%C3%B6ln"
@@ -408,9 +375,6 @@
       </div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- 7. FOOTER                                  -->
-    <!-- ========================================== -->
     <footer class="reveal pt-6 pb-8 text-center space-y-3">
       <div class="w-16 h-[1px] bg-gold/30 mx-auto"></div>
       <p class="font-typewriter text-xs tracking-[0.25em] text-parchmentMuted uppercase">
@@ -423,13 +387,9 @@
 
   </main>
 
-  <!-- Leaflet.js Skript -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
   <script>
-    // ==========================================
-    // 1. FALLBACK FÜR COLLAGE.PNG
-    // ==========================================
     function handleCollageFallback() {
       const img = document.getElementById('collage-img');
       const fallback = document.getElementById('collage-fallback');
@@ -439,9 +399,6 @@
       }
     }
 
-    // ==========================================
-    // 2. LIVE-COUNTDOWN BIS 20.07.2027, 20:00 UHR
-    // ==========================================
     (function initCountdown() {
       const targetDate = new Date('2027-07-20T20:00:00+02:00').getTime();
 
@@ -477,57 +434,42 @@
       setInterval(updateCountdown, 1000);
     })();
 
-    // ==========================================
-    // 3. INTERAKTIVE KARTE (LEAFLET.JS)
-    // ==========================================
     (function initMap() {
       try {
-        // Exakte Koordinaten: Palladium Köln (Schanzenstraße 40, 51063 Köln)
         const CONCERT_LAT = 50.9675;
         const CONCERT_LNG = 7.0156;
-        const POPUP_TITLE = 'David Kushner – Palladium Köln';
-        const POPUP_SUBTITLE = 'Schanzenstraße 40, 51063 Köln • 20.07.2027';
 
-        // Karte auf 'concert-map' initialisieren
-        const map = L.map('concert-map').setView([CONCERT_LAT, CONCERT_LNG], 16);
+        const map = L.map('concert-map').setView([CONCERT_LAT, CONCERT_LNG], 5);
 
-        // Satelliten-/Landschaftsansicht (Esri World Imagery, kostenlos ohne API-Key)
         L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
           attribution: 'Tiles &copy; Esri',
           maxZoom: 19
         }).addTo(map);
 
-        // Benutzerdefinierter leuchtender Pin
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 19
+        }).addTo(map);
+
         const glowIcon = L.divIcon({
           className: '',
           html: '<div class="custom-glow-pin"></div>',
           iconSize: [18, 18],
           iconAnchor: [9, 9],
-          popupAnchor: [0, -12],
         });
 
-        // Marker setzen & Popup automatisch öffnen
-        const marker = L.marker([CONCERT_LAT, CONCERT_LNG], { icon: glowIcon }).addTo(map);
-        marker
-          .bindPopup(
-            `<div style="font-family: 'Inter', sans-serif; padding: 2px 4px;">
-              <div style="font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 600; color: #e9e1d2;">
-                ${POPUP_TITLE}
-              </div>
-              <div style="font-family: 'Special Elite', monospace; font-size: 11px; color: #c7a675; margin-top: 3px;">
-                ${POPUP_SUBTITLE}
-              </div>
-            </div>`
-          )
-          .openPopup();
+        L.marker([CONCERT_LAT, CONCERT_LNG], { icon: glowIcon })
+          .addTo(map)
+          .bindTooltip('Köln', {
+            permanent: true,
+            direction: 'right',
+            offset: [12, 0],
+            className: 'koeln-label'
+          });
       } catch (error) {
         console.error('Karte konnte nicht geladen werden:', error);
       }
     })();
 
-    // ==========================================
-    // 4. WEICHE FADE-IN-ANIMATION BEIM SCROLLEN
-    // ==========================================
     (function initScrollReveal() {
       const elements = document.querySelectorAll('.reveal');
       if (!('IntersectionObserver' in window)) {
