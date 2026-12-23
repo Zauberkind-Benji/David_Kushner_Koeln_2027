@@ -351,7 +351,7 @@
           </div>
           <div>
             <div class="font-typewriter text-[10px] tracking-widest text-gold uppercase">Event</div>
-            <div class="font-serif text-lg text-parchment mt-0.5">David Kushner Worldtour</div>
+            <div class="font-serif text-lg text-parchment mt-0.5">David Kushner Live</div>
           </div>
         </div>
 
@@ -375,7 +375,7 @@
       </div>
     </section>
 
-    <footer class="reveal pt-6 pb-8 text-center space-y-3">
+    <footer class="reveal pt-6 pb-4 text-center space-y-3">
       <div class="w-16 h-[1px] bg-gold/30 mx-auto"></div>
       <p class="font-typewriter text-xs tracking-[0.25em] text-parchmentMuted uppercase">
         20.07.2027 &bull; Köln
@@ -384,6 +384,51 @@
         &bdquo;Oh I love it and I hate it at the same time&ldquo;
       </p>
     </footer>
+
+    <section class="pt-2 pb-10 text-center space-y-6">
+      <button
+        id="easter-egg-btn"
+        type="button"
+        onclick="toggleEasterEgg()"
+        class="inline-flex items-center gap-2 border border-gold/20 bg-forestLight/40 hover:bg-forestLight/80 hover:border-gold/45 text-parchmentMuted/60 hover:text-gold font-typewriter text-[10px] tracking-[0.2em] uppercase px-4 py-2 rounded-full transition-all duration-300"
+      >
+        <span>Psst &hellip;</span>
+      </button>
+
+      <div id="easter-egg-panel" class="hidden pt-4">
+        <div class="relative mx-auto max-w-[380px]">
+          <div class="washi-tape"></div>
+
+          <div class="polaroid-frame rounded-sm">
+            <img
+              id="datschi-img"
+              src="datschi.png"
+              alt="Datschi"
+              class="w-full h-auto rounded-[2px] object-cover block"
+              onerror="handleDatschiFallback()"
+            />
+
+            <div
+              id="datschi-fallback"
+              class="hidden w-full aspect-[4/3] rounded-[2px] bg-gradient-to-b from-[#17211b] via-[#111814] to-[#0b100d] border border-gold/30 flex flex-col items-center justify-center p-6 text-center space-y-3"
+            >
+              <p class="font-serif italic text-xl text-parchment">
+                Datschi-Bild
+              </p>
+              <p class="font-typewriter text-xs text-parchmentMuted leading-relaxed">
+                Lade dein Bild als <span class="text-gold">datschi.png</span> hoch.
+              </p>
+            </div>
+
+            <div class="mt-4 px-2 text-center">
+              <p class="font-typewriter text-xs sm:text-sm text-[#3a332a] leading-relaxed">
+                &bdquo;Wennst nicht mitfahren willst, dann fahr ih mim Datschi&ldquo;
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
   </main>
 
@@ -396,6 +441,33 @@
       if (img && fallback) {
         img.classList.add('hidden');
         fallback.classList.remove('hidden');
+      }
+    }
+
+    function handleDatschiFallback() {
+      const img = document.getElementById('datschi-img');
+      const fallback = document.getElementById('datschi-fallback');
+      if (img && fallback) {
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      }
+    }
+
+    function toggleEasterEgg() {
+      const panel = document.getElementById('easter-egg-panel');
+      const btn = document.getElementById('easter-egg-btn');
+      if (!panel || !btn) return;
+
+      const isHidden = panel.classList.contains('hidden');
+      if (isHidden) {
+        panel.classList.remove('hidden');
+        btn.innerHTML = '<span>Wieder verstecken</span>';
+        setTimeout(() => {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      } else {
+        panel.classList.add('hidden');
+        btn.innerHTML = '<span>Psst &hellip;</span>';
       }
     }
 
